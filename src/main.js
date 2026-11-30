@@ -8,7 +8,7 @@ import { initJournal } from "./modules/journal.js"
 import { initContact } from "./modules/contact.js"
 import { initNav } from "./modules/nav.js"
 import { mountSiteFooter } from "./modules/site-footer.js"
-import { initStickyCallback } from "./modules/sticky-callback.js?v=cb4"
+import { initStickyCallback } from "./modules/sticky-callback.js?v=cb5"
 
 mountSiteFooter()
 
