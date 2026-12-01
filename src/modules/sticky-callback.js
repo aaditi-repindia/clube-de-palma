@@ -9,9 +9,37 @@ export function mountStickyCallback() {
   aside.setAttribute("data-sticky-callback", "")
   aside.setAttribute("aria-label", "Request a Callback")
   aside.innerHTML = `
-    <div class="sticky-callback__inner">
+    <div class="sticky-callback__fabs">
+      <a
+        class="sticky-callback__fab sticky-callback__fab--mail"
+        href="mailto:info@dynamixclubdepalma.co.in"
+        aria-label="Email Clube de Palma"
+      >
+        <svg class="sticky-callback__fab-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+          <path
+            fill="currentColor"
+            d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.2-8 5-8-5V6l8 5 8-5v2.2Z"
+          />
+        </svg>
+      </a>
+      <button
+        type="button"
+        class="sticky-callback__fab sticky-callback__fab--phone"
+        data-callback-fab
+        aria-expanded="false"
+        aria-controls="sticky-callback-panel"
+        aria-label="Request a callback"
+      >
+        <svg class="sticky-callback__fab-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+          <path
+            fill="currentColor"
+            d="M6.62 10.79a15.15 15.15 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.02l-2.2 2.19Z"
+          />
+        </svg>
+      </button>
+    </div>
+    <div class="sticky-callback__inner" id="sticky-callback-panel">
       <div class="sticky-callback__intro">
-        <span class="sticky-callback__tag">Clube de Palma</span>
         <span class="sticky-callback__title">Request a Callback</span>
       </div>
       <form class="sticky-callback__form" data-callback-form novalidate>
@@ -71,9 +99,42 @@ export function initStickyCallback() {
 
   const form = container.querySelector("[data-callback-form]")
   const feedback = container.querySelector("[data-callback-feedback]")
+  const fab = container.querySelector("[data-callback-fab]")
+  const mobileQuery = window.matchMedia("(max-width: 768px)")
   const hasPortal = !!document.querySelector(".hero--portal")
   let lastScrollY = window.scrollY || 0
   let idleTimer = null
+
+  const setPanelOpen = (open) => {
+    const shouldOpen = Boolean(open) && mobileQuery.matches
+    container.classList.toggle("is-panel-open", shouldOpen)
+    fab?.setAttribute("aria-expanded", String(shouldOpen))
+  }
+
+  fab?.addEventListener("click", (event) => {
+    event.stopPropagation()
+    if (!mobileQuery.matches) return
+    setPanelOpen(!container.classList.contains("is-panel-open"))
+  })
+
+  document.addEventListener("click", (event) => {
+    if (!mobileQuery.matches || !container.classList.contains("is-panel-open")) return
+    if (container.contains(event.target)) return
+    setPanelOpen(false)
+  })
+
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setPanelOpen(false)
+  })
+
+  const onViewportChange = () => {
+    if (!mobileQuery.matches) setPanelOpen(false)
+  }
+  if (typeof mobileQuery.addEventListener === "function") {
+    mobileQuery.addEventListener("change", onViewportChange)
+  } else {
+    mobileQuery.addListener(onViewportChange)
+  }
 
   // Check if conditions allow the sticky form to be visible:
   // On home page: ONLY when user has scrolled and the arch has opened.
@@ -115,8 +176,10 @@ export function initStickyCallback() {
   const hide = () => {
     // Don't hide if user is focused inside an input
     if (form && form.contains(document.activeElement)) return
+    if (mobileQuery.matches && container.classList.contains("is-panel-open")) return
     container.classList.add("is-hidden")
     container.classList.remove("is-visible")
+    setPanelOpen(false)
   }
 
   const onScrollChange = (delta, currentY) => {

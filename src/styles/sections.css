@@ -341,7 +341,7 @@
   white-space: nowrap;
   line-height: 1.08;
   letter-spacing: -0.03em;
-  color: var(--color-pure);
+  color: #3a3a3a;
 }
 
 .amenities__controls {

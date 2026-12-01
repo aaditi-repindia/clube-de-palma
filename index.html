@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap">
-<link rel="stylesheet" href="src/style.css?v=video-space1" />
+<link rel="stylesheet" href="src/style.css?v=fab-mail1" />
     <script type="importmap">
       {
         "imports": {
@@ -124,9 +124,23 @@
 
           <div class="hero__copy" data-portal-copy>
             <div class="hero__brand-lockup">
-              <h1 class="hero__word">CLUBE</h1>
-              <p class="hero__script">de</p>
-              <p class="hero__word hero__word--offset">PALMA</p>
+              <h1 class="hero__logo-text">
+                <span class="hero__word-row">
+                  <span class="hero__word">CLUBE</span>
+                  <span class="hero__script" aria-hidden="true">
+                    <img
+                      class="hero__script-mark"
+                      src="assets/logos/cdp-de-script.png"
+                      alt=""
+                      width="85"
+                      height="80"
+                      decoding="async"
+                    />
+                  </span>
+                  <span class="sr-only">de</span>
+                </span>
+                <span class="hero__word">PALMA</span>
+              </h1>
             </div>
             <p class="hero__phrase" data-portal-phrase>A haven of experiences, where you belong</p>
             <div class="cta-row hero__cta" data-portal-cta>
@@ -511,9 +525,37 @@
 
     <!-- Sticky Callback Strap Banner -->
     <aside class="sticky-callback" id="sticky-callback" data-sticky-callback aria-label="Request a Callback">
-      <div class="sticky-callback__inner">
+      <div class="sticky-callback__fabs">
+        <a
+          class="sticky-callback__fab sticky-callback__fab--mail"
+          href="mailto:info@dynamixclubdepalma.co.in"
+          aria-label="Email Clube de Palma"
+        >
+          <svg class="sticky-callback__fab-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+            <path
+              fill="currentColor"
+              d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.2-8 5-8-5V6l8 5 8-5v2.2Z"
+            />
+          </svg>
+        </a>
+        <button
+          type="button"
+          class="sticky-callback__fab sticky-callback__fab--phone"
+          data-callback-fab
+          aria-expanded="false"
+          aria-controls="sticky-callback-panel"
+          aria-label="Request a callback"
+        >
+          <svg class="sticky-callback__fab-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+            <path
+              fill="currentColor"
+              d="M6.62 10.79a15.15 15.15 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.02l-2.2 2.19Z"
+            />
+          </svg>
+        </button>
+      </div>
+      <div class="sticky-callback__inner" id="sticky-callback-panel">
         <div class="sticky-callback__intro">
-          <span class="sticky-callback__tag">Clube de Palma</span>
           <span class="sticky-callback__title">Request a Callback</span>
         </div>
         <form class="sticky-callback__form" data-callback-form novalidate>
@@ -565,6 +607,6 @@
       <span class="site-cursor__label"></span>
     </div>
 
-    <script type="module" src="src/main.js?v=video-ratio1"></script>
+    <script type="module" src="src/main.js?v=fab-mail1"></script>
   </body>
 </html>

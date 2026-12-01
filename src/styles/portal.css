@@ -154,11 +154,17 @@
   overflow: hidden;
 }
 
-/* Minimal subtle black overlay on the image */
+/* Subtle dark overlay so hero wordmark / phrase stay prominent */
 .hero__media-scrim {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.22);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5, 5, 5, 0.2) 0%,
+      rgba(5, 5, 5, 0.31) 42%,
+      rgba(5, 5, 5, 0.53) 100%
+    );
   pointer-events: none;
   z-index: 1;
 }
@@ -216,35 +222,45 @@
   display: grid;
   gap: 0;
   justify-items: center;
-  line-height: 0.88;
   position: relative;
+}
+
+/* Text lockup — no palm mark; “de” uses brand accent green */
+.hero__logo-text {
+  margin: 0;
+  display: grid;
+  justify-items: start;
+  line-height: 0.9;
+  color: rgba(255, 255, 255, 0.98);
+}
+
+.hero__word-row {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.28em;
 }
 
 .hero__word {
   font-family: var(--font-display);
   font-weight: 300;
-  font-size: clamp(4.2rem, 14vw, 9.5rem);
-  letter-spacing: 0.01em;
-  color: rgba(255, 255, 255, 0.98);
-  text-shadow: none;
-  margin: 0;
-}
-
-.hero__word--offset {
-  transform: translateX(-7%);
+  font-size: clamp(3.6rem, 12vw, 8.5rem);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 
 .hero__script {
-  font-family: var(--font-body);
-  font-style: italic;
-  font-size: clamp(2.1rem, 5.8vw, 4rem);
-  color: var(--color-accent);
-  margin-top: -0.62em;
-  margin-bottom: -0.05em;
-  letter-spacing: 0.02em;
-  position: relative;
-  z-index: 1;
-  text-shadow: none;
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+  transform: translateY(0.12em);
+}
+
+/* Exact logo script glyph (brand teal) */
+.hero__script-mark {
+  display: block;
+  width: auto;
+  height: clamp(1.85rem, 5.4vw, 3.75rem);
+  object-fit: contain;
 }
 
 .hero__phrase {
@@ -340,11 +356,11 @@
   }
 
   .hero__word {
-    font-size: clamp(3rem, 16vw, 4.6rem);
+    font-size: clamp(2.75rem, 14vw, 4.2rem);
   }
 
-  .hero__script {
-    font-size: clamp(1.7rem, 9vw, 2.8rem);
+  .hero__script-mark {
+    height: clamp(1.4rem, 7.2vw, 2.35rem);
   }
 }
 
