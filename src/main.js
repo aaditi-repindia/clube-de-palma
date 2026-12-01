@@ -1,14 +1,14 @@
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { initMotion } from "./modules/motion.js"
 import { initHeroPortal } from "./modules/hero-portal.js?v=portal4"
-import { initPinnedStories } from "./modules/pinned.js?v=video-ratio1"
+import { initPinnedStories } from "./modules/pinned.js?v=tablet-video1"
 import { initAboutReel } from "./modules/about-reel.js"
-import { initAmenities } from "./modules/amenities.js"
+import { initAmenities } from "./modules/amenities.js?v=headings3"
 import { initJournal } from "./modules/journal.js"
 import { initContact } from "./modules/contact.js"
 import { initNav } from "./modules/nav.js"
 import { mountSiteFooter } from "./modules/site-footer.js"
-import { initStickyCallback } from "./modules/sticky-callback.js?v=fab-mail1"
+import { initStickyCallback } from "./modules/sticky-callback.js?v=push1"
 
 mountSiteFooter()
 

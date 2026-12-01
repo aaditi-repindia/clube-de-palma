@@ -100,8 +100,9 @@ export function initStickyCallback() {
   const form = container.querySelector("[data-callback-form]")
   const feedback = container.querySelector("[data-callback-feedback]")
   const fab = container.querySelector("[data-callback-fab]")
-  const mobileQuery = window.matchMedia("(max-width: 768px)")
   const hasPortal = !!document.querySelector(".hero--portal")
+  const mobileQuery = window.matchMedia("(max-width: 768px)")
+  const amenitiesSection = document.querySelector("[data-amenities-section], #experiences")
   let lastScrollY = window.scrollY || 0
   let idleTimer = null
 
@@ -127,23 +128,26 @@ export function initStickyCallback() {
     if (event.key === "Escape") setPanelOpen(false)
   })
 
-  const onViewportChange = () => {
-    if (!mobileQuery.matches) setPanelOpen(false)
-  }
-  if (typeof mobileQuery.addEventListener === "function") {
-    mobileQuery.addEventListener("change", onViewportChange)
-  } else {
-    mobileQuery.addListener(onViewportChange)
+  const isInMobileAmenities = () => {
+    if (!mobileQuery.matches || !amenitiesSection) return false
+    const rect = amenitiesSection.getBoundingClientRect()
+    const vh = window.innerHeight || document.documentElement.clientHeight || 0
+    return rect.top < vh * 0.72 && rect.bottom > vh * 0.25
   }
 
   // Check if conditions allow the sticky form to be visible:
-  // On home page: ONLY when user has scrolled and the arch has opened.
+  // On home page: ONLY when user has scrolled and the arch has opened,
+  // and hidden on mobile/compact screens while actively viewing the Amenities cards.
   // On pages without portal: when user has started scrolling down the page.
   const isEligible = () => {
     const scrollY = window.scrollY || 0
     // If at the top of the page, arch is closed — never eligible
     if (scrollY < 60) {
       window.__archOpened = false
+      return false
+    }
+
+    if (isInMobileAmenities()) {
       return false
     }
 
@@ -237,6 +241,18 @@ export function initStickyCallback() {
       }, 250)
     }
   })
+
+  const syncViewportState = () => {
+    if (!mobileQuery.matches) setPanelOpen(false)
+    if (!isEligible()) hide()
+    else show()
+  }
+
+  if (typeof mobileQuery.addEventListener === "function") {
+    mobileQuery.addEventListener("change", syncViewportState)
+  } else {
+    mobileQuery.addListener(syncViewportState)
+  }
 
   // Form submission
   if (form) {
